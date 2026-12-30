@@ -73,7 +73,7 @@ function sondar(arq) {
   return { dur: md ? +md[1] * 3600 + +md[2] * 60 + +md[3] : 0, temAudio: /Stream #.*Audio:/.test(info), w, h };
 }
 // codificação: placa de vídeo primeiro, x264 se nenhuma funcionar
-const CODECS = [['h264_nvenc', '-preset', 'p5', '-rc', 'vbr', '-cq', '16', '-b:v', '0'], ['h264_qsv', '-global_quality', '17'], ['h264_amf', '-quality', 'quality', '-rc', 'cqp', '-qp_i', '16', '-qp_p', '17'], ['libx264', '-preset', 'veryfast', '-crf', '16']];
+const CODECS = [['h264_videotoolbox', '-q:v', '70'], ['h264_nvenc', '-preset', 'p5', '-rc', 'vbr', '-cq', '16', '-b:v', '0'], ['h264_qsv', '-global_quality', '17'], ['h264_amf', '-quality', 'quality', '-rc', 'cqp', '-qp_i', '16', '-qp_p', '17'], ['libx264', '-preset', 'veryfast', '-crf', '16']];
 async function codificar(antes, depois, saida, dur, aoAndar) { // dur/aoAndar = porcentagem para a tela (motor/andamento.mjs)
   for (const [cod, ...op] of CODECS) {
     if (await ffmpegAndando(FFMPEG, ['-y', ...antes, '-c:v', cod, ...op, '-pix_fmt', 'yuv420p', ...depois, saida], { dur, aoAndar }) === 0) return cod;

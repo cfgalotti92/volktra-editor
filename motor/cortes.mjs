@@ -204,7 +204,7 @@ const infoOrigem = String(spawnSync(FFMPEG, ['-hide_banner', '-i', ORIGEM]).stde
 const resOrigem = infoOrigem.match(/Video:.*?, (\d{2,5})x(\d{2,5})/);
 const LAY = filtroLayout(CFG.layout || PEDIDO.layout, resOrigem ? +resOrigem[1] : 1920, resOrigem ? +resOrigem[2] : 1080);
 if (LAY) console.log(`Layout de live: ${LAY.layout.tipo} (legenda ${LAY.layout.legenda}).`);
-const codecs = [['h264_nvenc', '-preset', 'p5', '-rc', 'vbr', '-cq', '17', '-b:v', '0'], ['h264_qsv', '-global_quality', '18'], ['h264_amf', '-quality', 'quality'], ['libx264', '-preset', 'veryfast', '-crf', '16']];
+const codecs = [['h264_videotoolbox', '-q:v', '68'], ['h264_nvenc', '-preset', 'p5', '-rc', 'vbr', '-cq', '17', '-b:v', '0'], ['h264_qsv', '-global_quality', '18'], ['h264_amf', '-quality', 'quality'], ['libx264', '-preset', 'veryfast', '-crf', '16']];
 const rodarNode = (script, pasta) => spawnSync(process.execPath, [path.join(MOTOR, script), '--pasta', pasta], { stdio: 'inherit' }).status === 0;
 const falhas = [];
 // para a tela: "Corte 2 de 5 · Gravando..." e quanto os outros devem levar (pela média dos que já saíram; no 1º ainda não dá para saber)

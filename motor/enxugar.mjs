@@ -201,7 +201,7 @@ if (OP.zoom && segs.length > 1) {
 }
 filtro += `,setsar=1[v]`;
 fs.writeFileSync(path.join(TRAB, 'enxugar-filtro.txt'), filtro);
-const codecs = [['h264_nvenc', '-preset', 'p5', '-rc', 'vbr', '-cq', '17', '-b:v', '0'], ['h264_qsv', '-global_quality', '18'], ['h264_amf', '-quality', 'quality'], ['libx264', '-preset', 'veryfast', '-crf', '16']];
+const codecs = [['h264_videotoolbox', '-q:v', '68'], ['h264_nvenc', '-preset', 'p5', '-rc', 'vbr', '-cq', '17', '-b:v', '0'], ['h264_qsv', '-global_quality', '18'], ['h264_amf', '-quality', 'quality'], ['libx264', '-preset', 'veryfast', '-crf', '16']];
 const PARCIAL = path.join(TRAB, 'enxuto-parcial.mp4');
 console.log(`Enxugando ${segs.length} trechos...`);
 let ok = false;

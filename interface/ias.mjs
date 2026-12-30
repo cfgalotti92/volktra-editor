@@ -325,11 +325,12 @@ const ADAPTADORES = {
     esforcos: { '': 'Padrão do modelo', low: 'Baixo — mais rápido, gasta menos', medium: 'Médio', high: 'Alto', xhigh: 'Muito alto', max: 'Máximo — pensa mais, demora e gasta mais' },
     esforcoOk: () => temOpcao('antigravity', [], '--effort'),
     args(modo, { modelo, esforco }) {
+      const modeloTemEsforco = /-(?:low|medium|high|xhigh|max)$/i.test(modelo || '');
       return ['--input-format', 'stream-json', '--output-format', 'stream-json',
         ...(modo === 'agente' ? ['--dangerously-skip-permissions'] : []),
         // imagem: a ferramenta de desenhar já vem liberada; comando de terminal fica proibido
         ...(modo === 'imagem' && temOpcao('antigravity', [], '--settings') ? ['--settings', 'permissoes.json'] : []),
-        ...(modelo ? ['--model', modelo] : []), ...(esforco && this.esforcoOk() ? ['--effort', esforco] : [])];
+        ...(modelo ? ['--model', modelo] : []), ...(esforco && !modeloTemEsforco && this.esforcoOk() ? ['--effort', esforco] : [])];
     },
     entrada: (prompt) => JSON.stringify({ event: 'user', message: { content: prompt } }) + '\n',
     respostaJuntaTudo: true, // o "response" do resultado traz o texto da conversa inteira: o resumo é só a última mensagem

@@ -59,13 +59,13 @@ export function criarSaude({ RAIZ, PROJETOS, lerCorpo, json, sessaoOk, trabalhoR
     const abre = ff && await roda(ff, ['-version']);
     por('ffmpeg', 'ffmpeg (monta os vídeos)', abre ? 'ok' : 'erro', abre ? 'Funcionando' : 'Não abriu: os vídeos não podem ser gerados.', abre ? null : 'consertar');
     if (abre && codificador === null) {
-      const placas = [['h264_nvenc', 'NVIDIA'], ['h264_qsv', 'Intel'], ['h264_amf', 'AMD']];
+      const placas = [['h264_videotoolbox', 'Apple (VideoToolbox)'], ['h264_nvenc', 'NVIDIA'], ['h264_qsv', 'Intel'], ['h264_amf', 'AMD']];
       codificador = '';
       for (const [c, nome] of placas) if (await roda(ff, ['-hide_banner', '-loglevel', 'error', '-f', 'lavfi', '-i', 'color=c=black:s=1080x1920:d=0.2:r=30', '-c:v', c, '-f', 'null', '-'])) { codificador = nome; break; }
     }
     if (abre) por('placa', 'Placa de vídeo', codificador ? 'ok' : 'aviso', codificador ? `Os vídeos são gravados pela placa ${codificador}` : 'Nenhuma compatível: os vídeos saem pelo processador. Funciona, só é mais lento.');
     const nav = acharNavegador();
-    por('navegador', 'Edge ou Chrome', nav ? 'ok' : 'erro', nav ? (/msedge/i.test(nav) ? 'Microsoft Edge' : 'Google Chrome') : 'Não encontrei. Instale um dos dois: ele desenha os vídeos animados e tutoriais.');
+    por('navegador', 'Edge ou Chrome', nav ? 'ok' : 'erro', nav ? (/msedge|Microsoft Edge/i.test(nav) ? 'Microsoft Edge' : 'Google Chrome') : 'Não encontrei. Instale um dos dois: ele desenha os vídeos animados e tutoriais.');
     const semFonte = FONTES_WIN.filter(([a]) => !fs.existsSync(path.join(RAIZ, 'fontes', a)));
     por('fontes', 'Fontes da legenda', semFonte.some((f) => f[2]) ? 'erro' : semFonte.length ? 'aviso' : 'ok', semFonte.length ? `Falta: ${semFonte.map((f) => f[1]).join(', ')}.` : 'Arial Black e Impact prontas', semFonte.length ? 'corrigir' : null);
     const semModelo = MODELOS.filter(([m]) => !temWhisper(m));

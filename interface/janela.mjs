@@ -12,6 +12,15 @@ export const PASTA_APP = path.join(process.env.APPDATA || path.join(os.homedir()
 
 /** Edge (vem com o Windows) ou Chrome — pelos lugares padrão de instalação (variáveis do Windows, sem caminho fixo) */
 export function acharNavegador() {
+  if (process.platform === 'darwin') {
+    const mac = [
+      '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+      '/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge',
+      path.join(os.homedir(), 'Applications/Google Chrome.app/Contents/MacOS/Google Chrome'),
+      path.join(os.homedir(), 'Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge'),
+    ];
+    return mac.find((c) => fs.existsSync(c)) || null;
+  }
   const bases = [process.env['ProgramFiles(x86)'], process.env.ProgramFiles, process.env.LOCALAPPDATA].filter(Boolean);
   const candidatos = [];
   for (const b of bases) candidatos.push(path.join(b, 'Microsoft', 'Edge', 'Application', 'msedge.exe'));

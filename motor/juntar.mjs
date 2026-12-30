@@ -49,7 +49,7 @@ const TRAB = path.join(PASTA, 'trabalho'); fs.mkdirSync(TRAB, { recursive: true 
 fs.writeFileSync(path.join(TRAB, 'filtro-juntar.txt'), f.join(';'));
 
 const entradas = arqs.flatMap((a) => ['-i', a]);
-const codecs = [['h264_nvenc', '-preset', 'p5', '-rc', 'vbr', '-cq', '16', '-b:v', '0'], ['h264_qsv', '-global_quality', '17'], ['h264_amf', '-quality', 'quality'], ['libx264', '-preset', 'veryfast', '-crf', '16']];
+const codecs = [['h264_videotoolbox', '-q:v', '70'], ['h264_nvenc', '-preset', 'p5', '-rc', 'vbr', '-cq', '16', '-b:v', '0'], ['h264_qsv', '-global_quality', '17'], ['h264_amf', '-quality', 'quality'], ['libx264', '-preset', 'veryfast', '-crf', '16']];
 for (const [cod, ...op] of codecs) {
   console.log('Juntando com', cod, '...');
   const r = spawnSync(FFMPEG, ['-hide_banner', '-loglevel', 'error', '-y', ...entradas, '-filter_complex_script', path.join(TRAB, 'filtro-juntar.txt'),
